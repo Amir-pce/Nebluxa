@@ -1,0 +1,73 @@
+/* NebulaX Responsive — fluid adaptation for desktop, laptop, tablet, mobile */
+@media (max-width: 1080px) {
+  .feature-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .work-card:first-child { grid-column: 1 / -1; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__visual { min-height: 520px; max-width: 720px; width: 100%; margin-inline: auto; }
+  .stats__panel, .services__layout, .testimonials__layout, .faq__layout, .contact__layout { grid-template-columns: 1fr; }
+  .section-heading--sticky { position: static; }
+}
+
+@media (max-width: 860px) {
+  :root { --container: min(100vw - 28px, 720px); }
+  .site-header { top: 10px; }
+  .nav { min-height: 62px; }
+  .nav-toggle { display: inline-grid; gap: 4px; }
+  .nav-toggle span { width: 18px; height: 2px; border-radius: 999px; background: currentColor; transition: transform .3s var(--ease-out), opacity .3s var(--ease-out); }
+  .nav-toggle.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .nav-menu {
+    position: fixed;
+    inset: 86px 14px auto;
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--glass-strong);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(22px);
+    transform: translateY(-18px) scale(.98);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s var(--ease-out), transform .28s var(--ease-out), visibility .28s;
+  }
+  .nav-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+  .nav-link { width: 100%; justify-content: center; padding: 15px; }
+  .hero { padding-top: 112px; }
+  .hero__metrics { grid-template-columns: 1fr; }
+  .logo-cloud { grid-template-columns: repeat(3, 1fr); }
+  .feature-grid, .pricing-grid, .portfolio-grid, .stats-grid { grid-template-columns: 1fr; }
+  .work-card:first-child { grid-column: auto; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__grid section:last-child { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  :root { --container: calc(100vw - 22px); }
+  .section { padding: 76px 0; }
+  .nav { padding-left: 12px; gap: 8px; }
+  .brand span { display: none; }
+  .nav-actions { gap: 6px; }
+  .icon-button, .theme-toggle, .nav-toggle, .modal-close, .scroll-top { width: 42px; height: 42px; }
+  .theme-toggle { width: 58px; }
+  .hero__title { font-size: clamp(3rem, 18vw, 5.2rem); }
+  .hero__visual { min-height: 430px; }
+  .orbital-card--main { inset: 44px 0 auto auto; min-height: 330px; padding: 22px; }
+  .orbital-card--main strong { font-size: 3.6rem; }
+  .orbital-card--top { left: 0; top: 8%; }
+  .orbital-card--bottom { bottom: 9%; }
+  .hero-sphere { width: 170px; }
+  .hero__actions { align-items: stretch; }
+  .button { width: 100%; }
+  .logo-cloud { grid-template-columns: repeat(2, 1fr); }
+  .logo-cloud li { min-height: 74px; font-size: .75rem; }
+  .service-card { grid-template-columns: 1fr; }
+  .service-card span { margin-bottom: 14px; }
+  .work-card img { min-height: 260px; }
+  .testimonial p { font-size: 1.45rem; }
+  .contact__layout { border-radius: 28px; }
+  .cursor-dot, .cursor-ring { display: none; }
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="NebulaX is a premium interactive landing page for an international AI infrastructure and product design studio.">
+  <meta name="theme-color" content="#080914">
+  <title>NebulaX — Cinematic Digital Experiences</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script>
+    document.documentElement.classList.add('js');
+    const savedTheme = localStorage.getItem('nebulax-theme');
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="loader" id="loader" aria-label="Loading experience" aria-live="polite">
+    <div class="loader__ring" aria-hidden="true"></div>
+    <p class="loader__text">Initializing cinematic interface</p>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="mouse-glow" id="mouse-glow" aria-hidden="true"></div>
+
+  <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-field" aria-hidden="true">
+    <span class="aurora aurora--one"></span>
+    <span class="aurora aurora--two"></span>
+    <span class="aurora aurora--three"></span>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand magnetic" href="#hero" aria-label="NebulaX home">
+        <img src="assets/icons/logo.svg" alt="" width="36" height="36">
+        <span>NebulaX</span>
+      </a>
+
+      <button class="nav-toggle magnetic" id="nav-toggle" type="button" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="nav-link" href="#features">Features</a></li>
+        <li><a class="nav-link" href="#services">Services</a></li>
+        <li><a class="nav-link" href="#portfolio">Work</a></li>
+        <li><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-button magnetic" id="search-open" type="button" aria-label="Open search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m21 21-4.35-4.35M10.8 18.1a7.3 7.3 0 1 1 0-14.6 7.3 7.3 0 0 1 0 14.6Z" />
+          </svg>
+        </button>
+        <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Switch to light mode"
+          aria-pressed="false">
+          <span class="theme-toggle__track"><span class="theme-toggle__thumb"></span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <aside class="search-panel" id="search-panel" aria-hidden="true" aria-labelledby="search-title">
+    <div class="search-panel__backdrop" data-close-search></div>
+    <section class="search-panel__dialog glass-card" role="dialog" aria-modal="true">
+      <button class="modal-close magnetic" type="button" data-close-search aria-label="Close search">×</button>
+      <p class="eyebrow">Command search</p>
+      <h2 id="search-title">Navigate the NebulaX experience</h2>
+      <label class="sr-only" for="site-search">Search sections</label>
+      <input id="site-search" class="search-input" type="search" placeholder="Try “portfolio”, “pricing”, or “contact”…"
+        autocomplete="off">
+      <ul class="search-results" id="search-results" aria-label="Search results"></ul>
+    </section>
+  </aside>
+
+  <main id="main-content">
+    <section class="hero section" id="hero" data-section="Hero">
+      <div class="hero__grid container">
+        <article class="hero__content">
+          <p class="eyebrow reveal-up">Next-generation interface studio</p>
+          <h1 class="hero__title" aria-label="Designing luminous products for ambitious technology brands">
+            <span class="text-reveal"><span>Designing luminous</span></span>
+            <span class="text-reveal"><span>products for ambitious</span></span>
+            <span class="text-reveal gradient-text"><span>technology brands.</span></span>
+          </h1>
+          <p class="hero__subtitle reveal-up delay-2">We craft cinematic web systems, spatial interfaces, and
+            conversion-focused digital platforms that feel alive from the first pixel.</p>
+          <div class="hero__actions reveal-up delay-3">
+            <a class="button button--primary magnetic" href="#contact"><span>Start a project</span></a>
+            <button class="button button--ghost magnetic" type="button" data-modal-open="showreel-modal"><span>Watch
+                showreel</span></button>
+          </div>
+          <dl class="hero__metrics reveal-up delay-4" aria-label="Company highlights">
+            <div>
+              <dt>97%</dt>
+              <dd>Retention</dd>
+            </div>
+            <div>
+              <dt>42</dt>
+              <dd>Awarded launches</dd>
+            </div>
+            <div>
+              <dt>18ms</dt>
+              <dd>Motion latency</dd>
+            </div>
+          </dl>
+        </article>
+
+        <aside class="hero__visual parallax-layer" data-speed="0.16" aria-label="Futuristic product illustration">
+          <div class="orbital-card orbital-card--main glass-card tilt-card">
+            <div class="hologram" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p>Live Experience Index</p>
+            <strong>98.7</strong>
+            <small>Real-time cinematic score</small>
+          </div>
+          <div class="orbital-card orbital-card--top glass-card parallax-layer" data-speed="-0.1">
+            <span class="status-dot"></span> Adaptive UI online
+          </div>
+          <div class="orbital-card orbital-card--bottom glass-card parallax-layer" data-speed="0.22">
+            <svg viewBox="0 0 120 48" aria-hidden="true">
+              <path d="M2 36c16 0 16-24 32-24s16 24 32 24 16-24 32-24 16 24 20 24" />
+            </svg>
+            Neural traffic
+          </div>
+          <div class="hero-sphere" aria-hidden="true"></div>
+        </aside>
+      </div>
+      <a class="scroll-cue" href="#trusted" aria-label="Scroll to trusted companies"><span></span>Scroll</a>
+    </section>
+
+    <section class="trusted section section--compact" id="trusted" data-section="Trusted Companies">
+      <div class="container reveal-up">
+        <p class="section-kicker">Trusted by product teams shaping tomorrow</p>
+        <ul class="logo-cloud" aria-label="Trusted companies">
+          <li>ORBITAL</li>
+          <li>QUANTA</li>
+          <li>VELA</li>
+          <li>ATLAS</li>
+          <li>IONIQ</li>
+          <li>POLARIS</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="features section" id="features" data-section="Features">
+      <div class="container section-heading reveal-up">
+        <p class="eyebrow">Signature features</p>
+        <h2>Interfaces engineered to feel intelligent.</h2>
+        <p>Every interaction is intentionally composed: fast, accessible, and choreographed to support user focus.</p>
+      </div>
+      <div class="feature-grid container stagger-group">
+        <article class="feature-card glass-card tilt-card reveal-up">
+          <span class="feature-card__icon">✦</span>
+          <h3>Motion systems</h3>
+          <p>Reusable animation primitives that create premium rhythm without overwhelming performance budgets.</p>
+        </article>
+        <article class="feature-card glass-card tilt-card reveal-up">
+          <span class="feature-card__icon">◈</span>
+          <h3>Glass UI kits</h3>
+          <p>Depth-rich components with precise contrast, adaptive blur, and subtle illuminated border logic.</p>
+        </article>
+        <article class="feature-card glass-card tilt-card reveal-up">
+          <span class="feature-card__icon">⌁</span>
+          <h3>Conversion flows</h3>
+          <p>Landing systems structured around narrative progression, intent capture, and measurable action.</p>
+        </article>
+        <article class="feature-card glass-card tilt-card reveal-up">
+          <span class="feature-card__icon">◎</span>
+          <h3>Performance craft</h3>
+          <p>GPU-friendly transforms, lazy media, and browser-native APIs keep the entire experience smooth.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="services section" id="services" data-section="Services">
+      <div class="container services__layout">
+        <div class="section-heading section-heading--sticky reveal-up">
+          <p class="eyebrow">Services</p>
+          <h2>From zero-to-one concepts to scalable digital ecosystems.</h2>
+          <p>We partner with founders, AI labs, and enterprise teams to translate complex technology into desirable
+            experiences.</p>
+        </div>
+        <div class="service-stack stagger-group">
+          <article class="service-card glass-card reveal-up">
+            <span>01</span>
+            <h3>Brand & Product Strategy</h3>
+            <p>Narrative architecture, positioning, UX research, and product-market story systems.</p>
+          </article>
+          <article class="service-card glass-card reveal-up">
+            <span>02</span>
+            <h3>Creative Front-End</h3>
+            <p>Handcrafted HTML, CSS, and vanilla JavaScript experiences with refined interaction design.</p>
+          </article>
+          <article class="service-card glass-card reveal-up">
+            <span>03</span>
+            <h3>Design Systems</h3>
+            <p>Reusable components, tokens, accessibility rules, and future-ready interface governance.</p>
+          </article>
+          <article class="service-card glass-card reveal-up">
+            <span>04</span>
+            <h3>Launch Optimization</h3>
+            <p>Performance audits, conversion tuning, analytics-ready events, and post-launch iteration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio section" id="portfolio" data-section="Portfolio Showcase">
+      <div class="container section-heading reveal-up">
+        <p class="eyebrow">Selected work</p>
+        <h2>Immersive launches for category-defining teams.</h2>
+      </div>
+      <div class="portfolio-grid container stagger-group">
+        <article class="work-card glass-card reveal-up" tabindex="0" data-modal-open="case-modal"
+          data-case="AstraCloud / AI infrastructure observability dashboard">
+          <figure><img loading="lazy" src="assets/images/portfolio-astra.svg"
+              alt="Abstract dashboard interface for AstraCloud"></figure>
+          <div>
+            <p>AI Infrastructure</p>
+            <h3>AstraCloud</h3>
+          </div>
+        </article>
+        <article class="work-card glass-card reveal-up" tabindex="0" data-modal-open="case-modal"
+          data-case="Lumina / Spatial commerce platform with cinematic product discovery">
+          <figure><img loading="lazy" src="assets/images/portfolio-lumina.svg"
+              alt="Futuristic commerce interface for Lumina"></figure>
+          <div>
+            <p>Spatial Commerce</p>
+            <h3>Lumina</h3>
+          </div>
+        </article>
+        <article class="work-card glass-card reveal-up" tabindex="0" data-modal-open="case-modal"
+          data-case="Vanta Labs / Secure developer portal for quantum teams">
+          <figure><img loading="lazy" src="assets/images/portfolio-vanta.svg"
+              alt="Secure developer portal visuals for Vanta Labs"></figure>
+          <div>
+            <p>Developer Experience</p>
+            <h3>Vanta Labs</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats section" id="stats" data-section="Interactive Statistics">
+      <div class="container stats__panel glass-card reveal-up">
+        <div class="section-heading">
+          <p class="eyebrow">Impact telemetry</p>
+          <h2>Measured outcomes, not decorative pixels.</h2>
+        </div>
+        <div class="stats-grid" aria-label="Performance statistics">
+          <article><strong data-counter data-target="148">0</strong><span>% average qualified lead lift</span></article>
+          <article><strong data-counter data-target="62">0</strong><span>% faster user task completion</span></article>
+          <article><strong data-counter data-target="34">0</strong><span>global markets launched</span></article>
+          <article><strong data-counter data-target="4.9" data-decimal="1">0</strong><span>/5 client experience
+              score</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials section" id="testimonials" data-section="Testimonials">
+      <div class="container testimonials__layout">
+        <div class="section-heading reveal-up">
+          <p class="eyebrow">Client signal</p>
+          <h2>Founders call it their unfair advantage.</h2>
+        </div>
+        <div class="carousel glass-card reveal-up" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="carousel__track" id="testimonial-track">
+            <article class="testimonial is-active">
+              <p>“NebulaX turned a deeply technical AI platform into a product people immediately understood and
+                wanted.”</p>
+              <footer><strong>Mira Chen</strong><span>CEO, AstraCloud</span></footer>
+            </article>
+            <article class="testimonial">
+              <p>“The interaction design feels impossibly premium, but the codebase stayed lean, accessible, and
+                maintainable.”</p>
+              <footer><strong>Jon Bell</strong><span>VP Product, Lumina</span></footer>
+            </article>
+            <article class="testimonial">
+              <p>“They delivered the rare combination of strategic clarity, visual craft, and engineering discipline.”
+              </p>
+              <footer><strong>Ana Vale</strong><span>Founder, Vanta Labs</span></footer>
+            </article>
+          </div>
+          <div class="carousel__controls">
+            <button class="icon-button magnetic" type="button" id="testimonial-prev"
+              aria-label="Previous testimonial">‹</button>
+            <div class="carousel__dots" id="testimonial-dots" aria-label="Choose testimonial"></div>
+            <button class="icon-button magnetic" type="button" id="testimonial-next"
+              aria-label="Next testimonial">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" data-section="Pricing">
+      <div class="container section-heading reveal-up">
+        <p class="eyebrow">Engagements</p>
+        <h2>Flexible ways to build momentum.</h2>
+      </div>
+      <div class="pricing-grid container stagger-group">
+        <article class="price-card glass-card reveal-up">
+          <p>Launch Sprint</p>
+          <h3>$18k</h3><span>2–3 weeks</span>
+          <ul>
+            <li>Landing page strategy</li>
+            <li>Premium visual system</li>
+            <li>Front-end implementation</li>
+          </ul><a class="button button--ghost magnetic" href="#contact">Book sprint</a>
+        </article>
+        <article class="price-card price-card--featured glass-card reveal-up">
+          <p>Flagship Build</p>
+          <h3>$48k</h3><span>6–8 weeks</span>
+          <ul>
+            <li>Brand narrative</li>
+            <li>Design system</li>
+            <li>Interactive product pages</li>
+            <li>Launch optimization</li>
+          </ul><a class="button button--primary magnetic" href="#contact">Reserve build</a>
+        </article>
+        <article class="price-card glass-card reveal-up">
+          <p>Experience Partner</p>
+          <h3>$12k</h3><span>Monthly</span>
+          <ul>
+            <li>Continuous creative direction</li>
+            <li>Conversion experiments</li>
+            <li>System maintenance</li>
+          </ul><a class="button button--ghost magnetic" href="#contact">Start retainer</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq" data-section="FAQ">
+      <div class="container faq__layout">
+        <div class="section-heading reveal-up">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions before we enter orbit?</h2>
+        </div>
+        <div class="accordion reveal-up" id="faq-accordion">
+          <article class="accordion__item"><button type="button" aria-expanded="true"><span>Can you work with an
+                existing brand?</span><b>+</b></button>
+            <div class="accordion__panel">
+              <p>Yes. We can extend existing identity systems or create a focused campaign layer that feels premium
+                while staying brand-aligned.</p>
+            </div>
+          </article>
+          <article class="accordion__item"><button type="button" aria-expanded="false"><span>Is everything
+                custom-coded?</span><b>+</b></button>
+            <div class="accordion__panel">
+              <p>This demo is fully handcrafted with semantic HTML, CSS, and vanilla JavaScript. Production projects
+                follow the stack that best fits your team.</p>
+            </div>
+          </article>
+          <article class="accordion__item"><button type="button" aria-expanded="false"><span>How do you keep animations
+                performant?</span><b>+</b></button>
+            <div class="accordion__panel">
+              <p>We prioritize transform and opacity animations, use intersection observers, limit expensive repaints,
+                and respect reduced-motion preferences.</p>
+            </div>
+          </article>
+          <article class="accordion__item"><button type="button" aria-expanded="false"><span>Do you support
+                accessibility?</span><b>+</b></button>
+            <div class="accordion__panel">
+              <p>Accessibility is integrated from the start through semantic markup, keyboard support, contrast reviews,
+                and ARIA where it adds clarity.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" data-section="Contact">
+      <div class="container contact__layout glass-card reveal-up">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Build something people remember.</h2>
+          <p>Tell us what you are launching. We’ll respond with a concise path from first concept to live experience.
+          </p>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <label>Name<input name="name" type="text" autocomplete="name" required minlength="2"
+              placeholder="Ada Lovelace"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required
+              placeholder="ada@company.com"></label>
+          <label>Project type<select name="project" required>
+              <option value="">Select one</option>
+              <option>Launch Sprint</option>
+              <option>Flagship Build</option>
+              <option>Experience Partner</option>
+            </select></label>
+          <label>Message<textarea name="message" required minlength="12"
+              placeholder="What are you building?"></textarea></label>
+          <button class="button button--primary magnetic" type="submit"><span>Transmit brief</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <section><a class="brand" href="#hero"><img src="assets/icons/logo.svg" alt="" width="34"
+            height="34"><span>NebulaX</span></a>
+        <p>Premium interactive systems for ambitious technology brands.</p>
+      </section>
+      <nav aria-label="Footer navigation"><a href="#features">Features</a><a href="#portfolio">Work</a><a
+          href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+      <section>
+        <p class="footer__signal">Available for selected launches · Q3 2026</p><button
+          class="button button--ghost magnetic" type="button" id="toast-demo">Ping studio</button>
+      </section>
+    </div>
+    <p class="footer__bottom">© 2026 NebulaX Studio. Crafted with native web technologies.</p>
+  </footer>
+
+  <button class="scroll-top magnetic" id="scroll-top" type="button" aria-label="Scroll to top">↑</button>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <section class="modal" id="showreel-modal" aria-hidden="true" aria-labelledby="showreel-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <article class="modal__dialog glass-card" role="dialog" aria-modal="true">
+      <button class="modal-close magnetic" type="button" data-modal-close aria-label="Close modal">×</button>
+      <p class="eyebrow">Showreel</p>
+      <h2 id="showreel-title">A cinematic product journey in motion.</h2>
+      <div class="showreel-frame"><span></span>
+        <p>Interactive showreel placeholder — built without video dependencies.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="modal" id="case-modal" aria-hidden="true" aria-labelledby="case-title">
+    <div class="modal__backdrop" data-modal-close></div>
+    <article class="modal__dialog glass-card" role="dialog" aria-modal="true">
+      <button class="modal-close magnetic" type="button" data-modal-close aria-label="Close modal">×</button>
+      <p class="eyebrow">Case study</p>
+      <h2 id="case-title">Selected project</h2>
+      <p id="case-description">A premium digital system designed for measurable impact.</p>
+    </article>
+  </section>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>
